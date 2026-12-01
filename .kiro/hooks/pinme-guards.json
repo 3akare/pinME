@@ -1,0 +1,46 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Property tests on shared logic",
+      "description": "After the agent saves protocol, helper or crypto code, run its unit and property-based tests so a broken invariant shows up at once.",
+      "trigger": "PostFileSave",
+      "matcher": "src/(shared|client/crypto)/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "pnpm vitest --run src/shared src/client/crypto"
+      },
+      "timeout": 180
+    },
+    {
+      "name": "Security guard",
+      "description": "After the agent saves server, Durable Object or database code, check the edit against the security and protocol steering.",
+      "trigger": "PostFileSave",
+      "matcher": "src/(server|durable|db)/.*\\.ts$|src/worker\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "Review the file you just saved against .kiro/steering/security.md and .kiro/steering/protocol.md. Flag, with file and line: any private key or ciphertext that could reach a log, any console call instead of safeLog, any phone or email field, any column or payload that links two PINs of one owner, and any path that fails open instead of returning a coded error. Fix what you find before you continue."
+      }
+    },
+    {
+      "name": "Protocol and spec stay in sync",
+      "description": "After the agent changes the shared protocol or limits, check that the steering doc and the design spec still describe the code.",
+      "trigger": "PostFileSave",
+      "matcher": "src/shared/(protocol|limits)\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "Compare src/shared/protocol.ts and src/shared/limits.ts with .kiro/steering/protocol.md and the 'Shared protocol' section of .kiro/specs/pinme-burnable-pin-messenger/design.md. There must be exactly eleven message types. List every message type, limit or error code that differs, and update the doc or the code so they agree."
+      }
+    },
+    {
+      "name": "Lint before finishing",
+      "description": "When the agent finishes a turn, run ESLint, which enforces that libsodium stays in src/client/crypto, idb stays in src/client/storage and server code has no console calls.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "pnpm lint"
+      },
+      "timeout": 120
+    }
+  ]
+}
