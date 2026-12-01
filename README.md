@@ -2,7 +2,7 @@
 
 **Chat with a PIN, not your phone number. Burn the PIN and you vanish.**
 
-**Live app:** https://pinme.bakaredavid007.workers.dev · **Category:** Resurrection (BBM's PIN, back from the dead) · **Built with Kiro:** [how](KIRO.md) · **License:** MIT
+**Live app:** https://pinme.bakaredavid007.workers.dev · **Built with Kiro:** [how](KIRO.md) · **License:** MIT
 
 PinMe brings back the 8-character PIN identity of BlackBerry Messenger (2005-2019) as an end-to-end encrypted web messenger. You hand out a PIN such as `2A4F9C1B` instead of your phone number. You can hold several labeled PINs ("Marketplace", "Dating", "Work"), and when one is compromised you **burn** it: a ghost carries it off, and every contact who only knew that PIN loses you for good.
 
@@ -17,7 +17,7 @@ PinMe brings back the 8-character PIN identity of BlackBerry Messenger (2005-201
 - Encryption uses the Signal design (X3DH and the Double Ratchet, with forward secrecy). The server only relays ciphertext and deletes it after delivery.
 - Install it as an app, get wake-up notifications that carry no content, and keep an encrypted backup.
 
-**How it was built.** Kiro drove a requirements-first spec (25 requirements, 39 correctness properties, 117 tasks, all done), six steering docs that keep crypto, protocol and security rules in every prompt, agent hooks that guard security and protocol rules, and property-based tests with fast-check (30 property test files among 369 passing tests). Details are in [KIRO.md](KIRO.md).
+**How it was built.** With Kiro: a requirements-first spec (25 requirements, 39 correctness properties, 117 tasks, all done), six steering docs that put crypto, protocol and security rules in front of the agent, agent hooks that guard those rules, and property-based tests with fast-check (30 property test files among 369 passing tests). Details are in [KIRO.md](KIRO.md).
 
 ## Forward secrecy
 
