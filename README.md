@@ -1,10 +1,23 @@
-# PinMe
+# PinMe 👻
 
-PinMe is a web messenger that brings back the PIN-based identity of BBM. You chat with anyone using an 8-character PIN (for example `2A4F9C1B`) instead of a phone number or email. One person can hold several labeled PINs, and burning a PIN permanently cuts off every contact who only knew that PIN. The server keeps no account that links your PINs together.
+**Chat with a PIN, not your phone number. Burn the PIN and you vanish.**
 
-Messages are end-to-end encrypted in the browser. The server is a directory of public data and a relay of ciphertext. It deletes ciphertext after delivery and keeps no message history.
+**Live app:** https://pinme.bakaredavid007.workers.dev · **Category:** Resurrection (BBM's PIN, back from the dead) · **Built with Kiro:** [how](KIRO.md) · **License:** MIT
 
-Stack: TanStack Start (React) on a single Cloudflare Worker, one Durable Object (`PinMailbox`) per PIN, Neon Postgres via Drizzle for the directory, libsodium for crypto, IndexedDB for local storage.
+PinMe brings back the 8-character PIN identity of BlackBerry Messenger (2005-2019) as an end-to-end encrypted web messenger. You hand out a PIN such as `2A4F9C1B` instead of your phone number. You can hold several labeled PINs ("Marketplace", "Dating", "Work"), and when one is compromised you **burn** it: a ghost carries it off, and every contact who only knew that PIN loses you for good.
+
+**Who it's for.** People who have to give a contact to strangers. In Nigeria, a phone number is tied to your national ID (NIN), your bank verification number (BVN), bank OTPs and mobile money. Giving it to a marketplace buyer, a date or a landlord gives away far more than a way to chat. PinMe gives them something they can hand out and later take back.
+
+**What you can do**
+
+- Get a PIN in one step. No phone number, no email, no account.
+- Add a contact by PIN, link or scannable barcode.
+- Chat with D and R delivery markers, typing indicator, PING!!! (the window shakes), status and personal message, broadcasts and groups of up to 10.
+- Burn a PIN. The server forgets it permanently and never reissues it.
+- Encryption uses the Signal design (X3DH and the Double Ratchet, with forward secrecy). The server only relays ciphertext and deletes it after delivery.
+- Install it as an app, get wake-up notifications that carry no content, and keep an encrypted backup.
+
+**How it was built.** Kiro drove a requirements-first spec (25 requirements, 39 correctness properties, 117 tasks, all done), six steering docs that keep crypto, protocol and security rules in every prompt, agent hooks that guard security and protocol rules, and property-based tests with fast-check (30 property test files among 369 passing tests). Details are in [KIRO.md](KIRO.md).
 
 ## Forward secrecy
 
@@ -51,6 +64,10 @@ Limit: burning cannot erase messages already stored on your contacts' devices. A
 ## Notifications (installable app)
 
 PinMe installs as an app (web manifest and service worker). With notifications on, a PIN that has a message or request waiting while you are offline gets one empty wake-up push, at most once a minute, and your device shows "You have a new message or request." The content still only arrives over the encrypted connection when you open the app. On iPhone, notifications work once PinMe is added to the Home Screen.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
 
 ## Setup
 

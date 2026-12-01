@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Security guard",
+  "description": "When server, Durable Object or database code changes, check the edit against the security steering rules before it can ship.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/server/**/*.ts", "src/durable/**/*.ts", "src/db/**/*.ts", "src/worker.ts"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the file that was just edited against .kiro/steering/security.md and .kiro/steering/protocol.md. Flag, with file and line: any private key or ciphertext that could reach a log, any console.log instead of safeLog, any phone or email field, any column or payload that links two PINs of one owner, and any path that fails open instead of returning a coded error. If you find nothing, reply 'Security guard: clean'. Do not make changes yourself."
+  }
+}
